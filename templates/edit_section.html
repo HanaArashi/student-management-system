@@ -649,6 +649,14 @@ body.dark-mode .sidebar-user .user-info .user-role{
     color:#ffffff !important;
 }
 
+.modal{
+    z-index: 20000 !important;
+}
+
+.modal-backdrop{
+    z-index: 19999 !important;
+}
+
 </style>
 
 </head>
@@ -1070,8 +1078,7 @@ body.dark-mode .sidebar-user .user-info .user-role{
                                     </button>
                                 
                                     <a href="#"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#deleteModal{{ student[0] }}">
+                                    onclick="showDeleteModal('{{ student[0] }}','{{ student[1] }}')">
                                      <i class="bi bi-trash text-danger"></i>
                                  </a>
                                 
@@ -1079,84 +1086,7 @@ body.dark-mode .sidebar-user .user-info .user-role{
                             
                             </tr>
         
-                            <div class="modal fade"
-     id="deleteModal{{ student[0] }}"
-     tabindex="-1">
 
-    <div class="modal-dialog modal-dialog-centered">
-
-        <div class="modal-content border-0 shadow-lg">
-
-            <div class="modal-header border-0">
-
-                <h5 class="modal-title fw-bold text-danger">
-                    <i class="bi bi-trash3-fill"></i>
-                    Delete Student
-                </h5>
-
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal">
-                </button>
-
-            </div>
-
-            <div class="modal-body text-center">
-
-                <div class="mb-3">
-
-                    <i class="bi bi-exclamation-triangle-fill
-                              text-warning"
-                       style="font-size:60px;">
-                    </i>
-
-                </div>
-
-                <h5>
-                    Are you sure?
-                </h5>
-
-                <p class="text-muted">
-
-                    You are about to delete
-
-                    <strong>
-                        {{ student[1] }}
-                    </strong>
-
-                    permanently.
-
-                </p>
-
-            </div>
-
-            <div class="modal-footer border-0">
-
-                <button
-                    type="button"
-                    class="btn btn-light"
-                    data-bs-dismiss="modal">
-
-                    Cancel
-
-                </button>
-
-                <a href="/delete/{{ student[0] }}"
-                   class="btn btn-danger">
-
-                    <i class="bi bi-trash"></i>
-                    Delete Student
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
 
                         {% endfor %}
         
@@ -1531,5 +1461,96 @@ body.dark-mode .sidebar-user .user-info .user-role{
     }
     </script>
     
+    <div class="modal fade" id="deleteStudentModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+    
+            <div class="modal-content border-0 shadow-lg">
+    
+                <div class="modal-header border-0">
+    
+                    <h5 class="modal-title fw-bold text-danger">
+                        <i class="bi bi-trash3-fill"></i>
+                        Delete Student
+                    </h5>
+    
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+    
+                </div>
+    
+                <div class="modal-body text-center">
+    
+                    <div class="mb-3">
+    
+                        <i class="bi bi-exclamation-triangle-fill text-warning"
+                           style="font-size:70px;">
+                        </i>
+    
+                    </div>
+    
+                    <h4 class="fw-bold">
+                        Are you sure?
+                    </h4>
+    
+                    <p class="text-muted">
+    
+                        You are about to delete
+    
+                        <strong id="deleteStudentName"></strong>
+    
+                        permanently.
+    
+                    </p>
+    
+                </div>
+    
+                <div class="modal-footer border-0">
+    
+                    <button
+                        type="button"
+                        class="btn btn-light px-4"
+                        data-bs-dismiss="modal">
+    
+                        Cancel
+    
+                    </button>
+    
+                    <a id="confirmDeleteBtn"
+                       href="#"
+                       class="btn btn-danger px-4">
+    
+                        <i class="bi bi-trash"></i>
+                        Delete Student
+    
+                    </a>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+
+    <script>
+        function showDeleteModal(id, name){
+        
+            document.getElementById("deleteStudentName").textContent = name;
+        
+            document.getElementById("confirmDeleteBtn").href =
+                "/delete/" + id;
+        
+            const modal = new bootstrap.Modal(
+                document.getElementById("deleteStudentModal")
+            );
+        
+            modal.show();
+        }
+        </script>
+        
 </body>
 </html>

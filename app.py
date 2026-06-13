@@ -33,6 +33,7 @@ app.secret_key = os.getenv("SECRET_KEY")
 
 db = mysql.connector.connect(
     host=os.getenv("DB_HOST"),
+    port=int(os.getenv("DB_PORT")),
     user=os.getenv("DB_USER"),
     password=os.getenv("DB_PASSWORD"),
     database=os.getenv("DB_NAME")
@@ -233,7 +234,37 @@ def add():
             tle = request.form["tle"]
             esp = request.form["esp"]
 
-            cursor.execute(sql, values)
+            cursor.execute("""
+                INSERT INTO students
+                (
+                    student_number,
+                    name,
+                    section,
+                    filipino,
+                    english,
+                    math,
+                    science,
+                    ap,
+                    mapeh,
+                    tle,
+                    esp
+                )
+                VALUES
+                (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+            """, (
+                student_number,
+                name,
+                section,
+                filipino,
+                english,
+                math,
+                science,
+                ap,
+                mapeh,
+                tle,
+                esp
+            ))
+
             db.commit()
 
             flash(
@@ -255,7 +286,6 @@ def add():
                 sections=sections
             )
 
-    # THIS IS MISSING
     return render_template(
         "add.html",
         sections=sections
