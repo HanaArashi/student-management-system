@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <div class="logo-box">
+        
+                <img
+                src="{{ url_for('static', filename='logo.png') }}"
+                class="sidebar-logo">
+        
+            </div>
+        
+            <div class="logo-text">
+                Student Management<br>
+                System
+            </div>
+        
+        </div>
+        
+
+        <nav>
+
+            <a href="/" class="nav-link active">
+                <i class="bi bi-house"></i>
+                Dashboard
+            </a>
+        
+            <a href="/add" class="nav-link">
+                <i class="bi bi-person-plus"></i>
+                Add Student
+            </a>
+        
+            <a href="/view" class="nav-link">
+                <i class="bi bi-people"></i>
+                View Students
+            </a>
+        
+        </nav>
+
+        <div class="sidebar-user dropdown">
+
+            <div
+                class="d-flex align-items-center w-100"
+                data-bs-toggle="dropdown"
+                style="cursor:pointer;">
+        
+                <div class="user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+        
+                <div class="user-info">
+                    <span class="user-name">
+                        {{ session['user'] }}
+                    </span>
+        
+                    <span class="user-role">
+                        Administrator
+                    </span>
+                </div>
+        
+                <i class="bi bi-chevron-down"></i>
+        
+            </div>
+        
+            <ul class="dropdown-menu dropdown-menu-end">
+
+                <!-- PROFILE HEADER -->
+            
+                <li class="dropdown-header-custom">
+            
+                    <div class="header-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+            
+                    <div>
+                        <div class="fw-bold">
+                            {{ session['user'] }}
+                        </div>
+            
+                        <small>
+                            Administrator
+                        </small>
+                    </div>
+            
+                </li>
+            
+                <li><hr class="dropdown-divider"></li>
+            
+                <!-- MENU ITEMS -->
+            
+                <li>
+                    <a class="dropdown-item" href="/profile">
+                        <i class="bi bi-person profile-icon"></i>
+                        My Profile
+                    </a>
+                </li>
+            
+                <li>
+                    <a class="dropdown-item" href="#" onclick="toggleDarkMode()">
+                        <i class="bi bi-moon-stars dark-icon"></i>
+                        Dark Mode
+                    </a>
+                </li>
+            
+                <li><hr class="dropdown-divider"></li>
+            
+                <li>
+                    <a class="dropdown-item text-danger" href="/logout">
+                        <i class="bi bi-box-arrow-right logout-icon"></i>
+                        Logout
+                    </a>
+                </li>
+            
+            </ul>
+        
+        </div>
+        
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="content">
+
+        <div class="topbar">
+
+            <h1>Dashboard</h1>
+        
+            <div class="d-flex align-items-center gap-3">
+        
+        
+                <a href="/logout" class="btn btn-danger">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </a>
+        
+            </div>
+        
+        </div>
+
+        <!-- TOTAL -->
+
+        <div class="hero-card">
+
+            <div class="hero-left">
+        
+                <div class="hero-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+        
+                <div>
+                    <p>Total Students</p>
+                    <h2>{{ total_students }}</h2>
+                </div>
+        
+            </div>
+        
+            <div class="hero-watermark">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+        
+        </div>
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+        
+                <div class="stat-icon blue">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+        
+                <div>
+                    <h5>Average Grade</h5>
+                    <h2>{{ overall_average }}</h2>
+                    <small>Overall Average</small>
+                </div>
+        
+            </div>
+        
+            <div class="stat-card">
+        
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+        
+                <div>
+                    <h5>Passed</h5>
+                    <h2>{{ passed_students }}</h2>
+                    <small>Students Passed</small>
+                </div>
+        
+            </div>
+        
+            <div class="stat-card">
+        
+                <div class="stat-icon red">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+        
+                <div>
+                    <h5>Failed</h5>
+                    <h2>{{ failed_students }}</h2>
+                    <small>Students Failed</small>
+                </div>
+        
+            </div>
+        
+        </div>
+
+        <h2 class="section-title">
+            Sections
+        </h2>
+    
+
+        <div class="sections-grid">
+        
+            {% for section in sections %}
+        
+            <div class="section-card"
+            style="border:2px solid {{ section[2] }}; background-color: {{ section[2] }}20;">
+        
+                <div class="section-top">
+        
+                    <div>
+                        <h4 style="color:{{ section[2] }}">
+                            {{ section[0] }}
+                        </h4>
+        
+                        <p>{{ section[1] }} Students</p>
+                    </div>
+        
+                    <div class="dropdown">
+        
+                        <button
+                            class="section-menu"
+                            data-bs-toggle="dropdown">
+        
+                            <i class="bi bi-three-dots-vertical"></i>
+        
+                        </button>
+        
+                        <ul class="dropdown-menu custom-menu dropdown-menu-end">
+        
+                            <li>
+                                <a class="dropdown-item"
+                                   href="/section/{{ section[0] }}">
+        
+                                    <div class="menu-icon blue-icon">
+                                        <i class="bi bi-eye"></i>
+                                    </div>
+        
+                                    <span>View</span>
+        
+                                </a>
+                            </li>
+        
+                            <li>
+                                <a class="dropdown-item"
+                                   href="/edit-section/{{ section[0] }}">
+        
+                                    <div class="menu-icon green-icon">
+                                        <i class="bi bi-pencil"></i>
+                                    </div>
+        
+                                    <span>Edit</span>
+        
+                                </a>
+                            </li>
+    
+        
+                        </ul>
+        
+                    </div>
+        
+                </div>
+        
+            </div>
+        
+        
+            {% endfor %}
+        
+        </div>
+            
+            
+        <!-- ACTIONS -->
+
+        <h3 class="section-title">
+            Quick Actions
+        </h3>
+        
+        <div class="actions">
+
+            <!-- Add Student -->
+            <div class="action-card">
+                <div class="action-content">
+        
+                    <div class="action-icon blue-action">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+        
+                    <div>
+                        <h3>Add Student</h3>
+                        <p>Create and save student records.</p>
+        
+                        <a href="/add" class="btn btn-primary">
+                            Add Student <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+        
+                </div>
+            </div>
+        
+            <!-- View Students -->
+            <div class="action-card">
+                <div class="action-content">
+        
+                    <div class="action-icon green-action">
+                        <i class="bi bi-people"></i>
+                    </div>
+        
+                    <div>
+                        <h3>View Students</h3>
+                        <p>Manage all student records.</p>
+        
+                        <a href="/view" class="btn btn-success">
+                            View Students <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+        
+                </div>
+            </div>
+        
+            <!-- Add Section -->
+            <div class="action-card">
+                <div class="action-content">
+        
+                    <div class="action-icon purple-action">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+        
+                    <div>
+                        <h3>Add Section</h3>
+                        <p>Create and manage class sections.</p>
+        
+                        <button
+                        class="btn btn-purple"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addSectionModal">
+                    
+                        Add Section
+                        <i class="bi bi-arrow-right"></i>
+                    
+                    </button>
+                    </div>
+        
+                </div>
+            </div>
+        
+        </div>
+
+        <h3 class="section-title">
+            Recent Students
+        </h3>
+        
+        <div class="recent-card">
+        
+            <table class="table recent-table align-middle">
+        
+                <thead>
+                    <tr>
+                        <th>Student No</th>
+                        <th>Name</th>
+                        <th>Fil</th>
+                        <th>Eng</th>
+                        <th>Math</th>
+                        <th>Sci</th>
+                        <th>AP</th>
+                        <th>MAPEH</th>
+                        <th>TLE</th>
+                        <th>ESP</th>
+                        <th>Average</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+        
+                <tbody>
+        
+                    {% for student in students[:5] %}
+        
+                    {% set avg =
+                        (
+                        student[6] +
+                        student[4] +
+                        student[2] +
+                        student[3] +
+                        student[7] +
+                        student[8] +
+                        student[9] +
+                        student[10]
+                        ) / 8
+                        %}
+                        
+                        <tr>
+                        
+                            <td>{{ student[11] }}</td>
+                        
+                            <td>{{ student[1] }}</td>
+                        
+                            <td>{{ student[6] }}</td>
+                            <td>{{ student[4] }}</td>
+                            <td>{{ student[2] }}</td>
+                            <td>{{ student[3] }}</td>
+                            <td>{{ student[7] }}</td>
+                            <td>{{ student[8] }}</td>
+                            <td>{{ student[9] }}</td>
+                            <td>{{ student[10] }}</td>
+                        
+                            <td>{{ avg|round(2) }}</td>
+                        
+                            <td>
+                        
+                                {% if avg >= 75 %}
+                                    <span class="status-pass">
+                                        Passed
+                                    </span>
+                                {% else %}
+                                    <span class="status-fail">
+                                        Failed
+                                    </span>
+                                {% endif %}
+                        
+                            </td>
+                        
+                        </tr>
+        
+                    {% endfor %}
+        
+                </tbody>
+        
+            </table>
+        
+            <div class="text-center mt-3">
+                <a href="/view" class="view-all-link">
+                    View all students
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        
+        </div>
+
+    </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<div class="modal fade" id="addSectionModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content add-section-modal">
+
+            <div class="modal-header border-0">
+
+                <div class="modal-title-wrapper">
+
+                    <div class="modal-icon">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+
+                    <div>
+                        <h4 class="modal-title mb-1">
+                            Add New Section
+                        </h4>
+
+                        <p class="modal-subtitle">
+                            Create a class section for your students
+                        </p>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <form method="POST" action="/add-section">
+
+                <div class="modal-body">
+
+                    <label class="form-label fw-semibold">
+                        Section Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="section_name"
+                        class="form-control section-input"
+                        placeholder="e.g. Grade 7 Rizal"
+                        required>
+
+                </div>
+
+                <div class="modal-footer border-0">
+
+                    <button
+                        type="button"
+                        class="btn btn-light cancel-btn"
+                        data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn add-btn">
+
+                        <i class="bi bi-plus-circle"></i>
+                        Add Section
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function toggleDarkMode(){
+    
+        document.body.classList.toggle("dark-mode");
+    
+        localStorage.setItem(
+            "darkMode",
+            document.body.classList.contains("dark-mode")
+        );
+    
+    }
+    
+    window.onload = function(){
+    
+        if(localStorage.getItem("darkMode") === "true"){
+            document.body.classList.add("dark-mode");
+        }
+    
+    }
+    
+    </script>
+
+</body>
+</html>

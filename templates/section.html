@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ section_name }}</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+<style>
+
+body{
+    background:#f7f8fc;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.content{
+    margin-left:280px;
+    width:calc(100% - 280px);
+    padding:35px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    margin:0;
+    font-size:24px;
+    font-weight:700;
+    color:#212529;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:white;
+    color:#2563eb;
+    border:2px solid #2563eb;
+    padding:8px 16px;   /* smaller */
+    border-radius:12px;
+    font-size:14px;     /* smaller text */
+    font-weight:600;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#2563eb;
+    color:white;
+}
+
+.filter-card{
+    background:white;
+    border-radius:24px;
+    padding:28px;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.form-select,
+.form-control{
+    height:46px;
+    border:1px solid #dbe3ef;
+    border-radius:12px;
+}
+
+.students-card{
+    background:white;
+    border-radius:24px;
+    padding:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.table th{
+    background:#f1f5f9;
+    color:#111827;
+    font-weight:700;
+    border:none;
+    padding:14px;
+}
+
+.table td{
+    vertical-align:middle;
+    padding:16px 10px;
+}
+
+.status-pass{
+    background:#22c55e;
+    color:white;
+    padding:6px 14px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.status-fail{
+    background:#ef4444;
+    color:white;
+    padding:6px 14px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.action-btn{
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    background:white;
+}
+
+.edit-btn{
+    border:1px solid #2453ff;
+    color:#2453ff;
+}
+
+.delete-btn{
+    border:1px solid #ff4d4f;
+    color:#ff4d4f;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:280px;
+    height:100vh;
+}
+
+.logo-box{
+    width:60px !important;
+    height:60px !important;
+}
+
+.sidebar-logo{
+    width:38px !important;
+    height:38px !important;
+    object-fit:contain;
+}
+
+.logo-area{
+    margin-bottom:40px;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:280px;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+}
+
+nav{
+    flex:1;
+}
+
+.sidebar-user{
+    margin-top:auto;
+
+    padding:18px 0 10px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    border-top:1px solid rgba(255,255,255,.15);
+}
+
+.search-btn{
+    height:46px;
+    border-radius:14px;
+    font-weight:600;
+}
+
+.custom-alert{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:#fef2f2;
+    border-left:5px solid #ef4444;
+
+    padding:16px 18px;
+    border-radius:16px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.alert-icon{
+    font-size:24px;
+    color:#ef4444;
+}
+
+.alert-content{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+
+.alert-content strong{
+    color:#991b1b;
+    font-size:15px;
+}
+
+.alert-content span{
+    color:#7f1d1d;
+    font-size:14px;
+}
+
+.alert-close{
+    border:none;
+    background:none;
+    font-size:18px;
+    cursor:pointer;
+    color:#991b1b;
+}
+
+.dark-mode{
+    background:#0f172a;
+}
+
+.dark-mode .content{
+    background:#0f172a;
+}
+
+.dark-mode .filter-card,
+.dark-mode .students-card{
+    background:#1e293b !important;
+    color:white !important;
+    border:1px solid #334155;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode label,
+.dark-mode p{
+    color:white !important;
+}
+
+.dark-mode .form-control,
+.dark-mode .form-select{
+    background:#334155 !important;
+    border-color:#475569 !important;
+    color:white !important;
+}
+
+.dark-mode .form-control::placeholder{
+    color:#94a3b8 !important;
+}
+
+.dark-mode table{
+    color:white !important;
+}
+
+.dark-mode th{
+    background:#334155 !important;
+    color:white !important;
+}
+
+.dark-mode td{
+    background:#1e293b !important;
+    color:white !important;
+    border-color:#475569 !important;
+}
+
+.dark-mode .back-btn{
+    background:#1e293b;
+    color:#60a5fa;
+    border-color:#60a5fa;
+}
+
+.dark-mode .back-btn:hover{
+    background:#2563eb;
+    color:white;
+}
+
+.dark-mode .table{
+    margin-bottom:0;
+}
+
+.dark-mode .students-card{
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+    
+            
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <div class="logo-box">
+        
+                <img
+                src="{{ url_for('static', filename='logo.png') }}"
+                class="sidebar-logo">
+        
+            </div>
+        
+            <div class="logo-text">
+                Student Management<br>
+                System
+            </div>
+        
+        </div>
+        
+
+        <nav>
+
+            <a href="/" class="nav-link active">
+                <i class="bi bi-house"></i>
+                Dashboard
+            </a>
+        
+            <a href="/add" class="nav-link">
+                <i class="bi bi-person-plus"></i>
+                Add Student
+            </a>
+        
+            <a href="/view" class="nav-link">
+                <i class="bi bi-people"></i>
+                View Students
+            </a>
+        
+        </nav>
+
+        <div class="sidebar-user dropdown">
+
+            <div
+                class="d-flex align-items-center w-100"
+                data-bs-toggle="dropdown"
+                style="cursor:pointer;">
+        
+                <div class="user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+        
+                <div class="user-info">
+                    <span class="user-name">
+                        {{ session['user'] }}
+                    </span>
+        
+                    <span class="user-role">
+                        Administrator
+                    </span>
+                </div>
+        
+                <i class="bi bi-chevron-down"></i>
+        
+            </div>
+        
+            <ul class="dropdown-menu dropdown-menu-end">
+        
+                <li class="dropdown-header-custom">
+        
+                    <div class="header-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+        
+                    <div>
+                        <div class="fw-bold">
+                            {{ session['user'] }}
+                        </div>
+        
+                        <small>
+                            Administrator
+                        </small>
+                    </div>
+        
+                </li>
+        
+                <li><hr class="dropdown-divider"></li>
+        
+                <li>
+                    <a class="dropdown-item" href="/profile">
+                        <i class="bi bi-person profile-icon"></i>
+                        My Profile
+                    </a>
+                </li>
+        
+                <li>
+                    <a class="dropdown-item" href="#" onclick="toggleDarkMode()">
+                        <i class="bi bi-moon-stars dark-icon"></i>
+                        Dark Mode
+                    </a>
+                </li>
+        
+                <li><hr class="dropdown-divider"></li>
+        
+                <li>
+                    <a class="dropdown-item text-danger" href="/logout">
+                        <i class="bi bi-box-arrow-right logout-icon"></i>
+                        Logout
+                    </a>
+                </li>
+        
+            </ul>
+        
+        </div>
+        
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="content">
+    
+    
+            <div class="header">
+
+
+    <h1>{{ section_name }}</h1>
+
+    <a href="/" class="back-btn">
+        ← Back
+    </a>
+
+</div>
+<div class="filter-card">
+
+    <form method="GET">
+    
+    <div class="row align-items-end">
+    
+        <div class="col-md-4">
+    
+            <label class="mb-2">
+                Select Section
+            </label>
+    
+            <select class="form-select">
+                <option>{{ section_name }}</option>
+            </select>
+    
+        </div>
+    
+        <div class="col-md-5">
+    
+            <label class="mb-2">
+                Search
+            </label>
+    
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by name or student number">
+    
+        </div>
+    
+        <div class="col-md-2">
+    
+            <button
+                type="submit"
+                class="btn btn-primary search-btn w-100">
+    
+                <i class="bi bi-search"></i>
+                Search
+    
+            </button>
+    
+        </div>
+    
+    </div>
+    
+    </form>
+    
+    </div>
+
+<div class="mt-3 mb-3 d-flex gap-2">
+
+    <a href="/download-excel/{{ section_name }}"
+       class="btn btn-success">
+        <i class="bi bi-file-earmark-excel"></i>
+        Excel Report
+    </a>
+
+    <a href="/download-pdf/{{ section_name }}"
+       class="btn btn-danger">
+        <i class="bi bi-file-earmark-pdf"></i>
+        PDF Report
+    </a>
+
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+
+        {% if category == "success" %}
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle-fill"></i>
+            {{ message }}
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+            </button>
+        </div>
+
+        {% else %}
+        <div class="custom-alert">
+            <div class="alert-icon">
+                <i class="bi bi-exclamation-circle-fill"></i>
+            </div>
+
+            <div class="alert-content">
+                <strong>Cannot Add Student</strong>
+                <span>{{ message }}</span>
+            </div>
+
+            <button
+                class="alert-close"
+                onclick="this.parentElement.remove()">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+        {% endif %}
+
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+<div class="students-card">
+
+<table class="table align-middle">
+
+    <thead>
+        <tr>
+            <th>Student No.</th>
+            <th>Name</th>
+            <th>Section</th>
+            <th>Filipino</th>
+            <th>English</th>
+            <th>Math</th>
+            <th>Science</th>
+            <th>AP</th>
+            <th>MAPEH</th>
+            <th>TLE</th>
+            <th>ESP</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+            {% for student in students %}
+            
+            {% set avg =
+                (
+                student[2]|float +
+                student[3]|float +
+                student[4]|float +
+                student[6]|float +
+                student[7]|float +
+                student[8]|float +
+                student[9]|float +
+                student[10]|float
+                ) / 8 %}
+                <tr>
+                
+                    <td>{{ student[11] }}</td> <!-- Student Number -->
+                
+                    <td>{{ student[1] }}</td> <!-- Name -->
+                
+                    <td>{{ student[5] }}</td> <!-- Section -->
+                
+                    <td>{{ student[6] }}</td> <!-- Filipino -->
+                
+                    <td>{{ student[4] }}</td> <!-- English -->
+                
+                    <td>{{ student[2] }}</td> <!-- Math -->
+                
+                    <td>{{ student[3] }}</td> <!-- Science -->
+                
+                    <td>{{ student[7] }}</td> <!-- AP -->
+                
+                    <td>{{ student[8] }}</td> <!-- MAPEH -->
+                
+                    <td>{{ student[9] }}</td> <!-- TLE -->
+                
+                    <td>{{ student[10] }}</td> <!-- ESP -->
+                
+                    <td>
+                        {% if avg >= 75 %}
+                            <span class="status-pass">Passed</span>
+                        {% else %}
+                            <span class="status-fail">Failed</span>
+                        {% endif %}
+                    </td>
+            
+                
+                </tr>
+            
+            {% endfor %}
+            
+            </tbody>
+
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    window.onload = function(){
+    
+        if(localStorage.getItem("darkMode") === "true"){
+            document.body.classList.add("dark-mode");
+        }
+    
+    }
+    </script>
+
+
+<script>
+    function toggleDarkMode(){
+    
+        document.body.classList.toggle("dark-mode");
+    
+        localStorage.setItem(
+            "darkMode",
+            document.body.classList.contains("dark-mode")
+        );
+    
+    }
+    </script>
+</body>
+</html>

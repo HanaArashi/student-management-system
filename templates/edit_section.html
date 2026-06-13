@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Section</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+.edit-card{
+    background:white;
+    border-radius:24px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+    margin-bottom:25px;
+}
+
+.edit-card h3{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.students-table{
+    background:white;
+    border-radius:24px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.students-table table{
+    margin-bottom:0;
+}
+
+.students-table th{
+    background:#2563eb;
+    color:white;
+}
+
+.color-picker{
+    width:80px;
+    height:50px;
+}
+
+.delete-section{
+    margin-top:20px;
+}
+
+.settings-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+    margin-bottom:25px;
+}
+
+.color-picker{
+    width:100px;
+    height:60px;
+}
+
+.color-options{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+}
+
+.color-options input{
+    display:none;
+}
+
+.color-circle{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:block;
+    cursor:pointer;
+    border:3px solid transparent;
+    transition:.2s;
+}
+
+.color-options input:checked + .color-circle{
+    border:4px solid #111827;
+    transform:scale(1.08);
+}
+
+.blue{
+    background:#2563eb;
+}
+
+.green{
+    background:#16a34a;
+}
+
+.purple{
+    background:#9333ea;
+}
+
+.red{
+    background:#dc2626;
+}
+
+.orange{
+    background:#ea580c;
+}
+
+.cyan{
+    background:#0891b2;
+}
+
+.students-table{
+    overflow-x:auto;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:white;
+    color:#2563eb;
+    border:2px solid #2563eb;
+
+    padding:8px 16px;
+
+    border-radius:12px;
+
+    font-size:14px;
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#2563eb;
+    color:white;
+}
+
+.action-btn{
+    text-decoration:none;
+    font-size:20px;
+    margin-right:12px;
+    transition:.2s;
+}
+
+.edit-btn{
+    color:#16a34a; /* Green */
+}
+
+.edit-btn:hover{
+    color:#15803d;
+}
+
+.delete-btn{
+    color:#dc2626;
+}
+
+.delete-btn:hover{
+    color:#b91c1c;
+}
+
+.delete-section-btn{
+    width: 220px;      /* adjust size */
+    display: inline-block;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.modal-content{
+    border-radius:24px;
+}
+
+.modal-header{
+    padding:20px 25px;
+}
+
+.modal-body{
+    padding:25px;
+}
+
+.modal-footer{
+    padding:20px 25px;
+}
+
+.delete-section .btn{
+    border-radius:14px;
+    font-weight:600;
+}
+
+/* ADD STUDENT MODAL */
+
+#addStudentModal .modal-dialog{
+    max-width:1100px;
+}
+
+#addStudentModal .modal-content{
+    border:none;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.15);
+}
+
+#addStudentModal .modal-header{
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+    color:white;
+    border:none;
+    padding:22px 30px;
+}
+
+#addStudentModal .modal-title{
+    font-size:24px;
+    font-weight:700;
+}
+
+#addStudentModal .btn-close{
+    filter:brightness(0) invert(1);
+}
+
+#addStudentModal .modal-body{
+    padding:35px;
+    background:white;
+}
+
+#addStudentModal .form-label{
+    font-weight:600;
+    color:#374151;
+    margin-bottom:8px;
+}
+
+#addStudentModal .form-control{
+    height:52px;
+    border-radius:14px;
+    border:1px solid #dbe3ef;
+    font-size:15px;
+    transition:.3s;
+}
+
+#addStudentModal .form-control:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+}
+
+#addStudentModal .modal-footer{
+    border:none;
+    padding:20px 35px 30px;
+    background:#f8fafc;
+}
+
+#addStudentModal .btn-secondary{
+    border-radius:14px;
+    padding:10px 24px;
+    font-weight:600;
+}
+
+#addStudentModal .btn-success{
+    border-radius:14px;
+    padding:10px 24px;
+    font-weight:600;
+}
+
+.custom-alert{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:#fef2f2;
+    border-left:5px solid #ef4444;
+
+    padding:16px 18px;
+    border-radius:16px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.alert-icon{
+    color:#ef4444;
+    font-size:22px;
+}
+
+.alert-content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.alert-content strong{
+    color:#991b1b;
+}
+
+.alert-content span{
+    color:#7f1d1d;
+}
+
+.alert-close{
+    border:none;
+    background:none;
+    color:#991b1b;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* EDIT SECTION DARK MODE */
+
+.dark-mode{
+    background:#0f172a;
+}
+
+.dark-mode .content{
+    background:#0f172a;
+}
+
+.dark-mode .header h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode label{
+    color:white !important;
+}
+
+.dark-mode .edit-card,
+.dark-mode .students-table{
+    background:#1e293b !important;
+    border:1px solid #334155;
+}
+
+.dark-mode .students-table{
+    padding:0;
+    overflow:hidden;
+}
+
+.dark-mode .students-table h3{
+    color:white !important;
+    padding:25px 25px 0 25px;
+}
+
+.dark-mode .students-table .d-flex{
+    padding:25px 25px 0 25px;
+}
+
+.dark-mode .table-responsive{
+    padding:0 25px 25px;
+}
+
+.dark-mode .students-card .table{
+    margin-bottom:0;
+}
+
+.dark-mode input{
+    background:#334155 !important;
+    border:1px solid #475569 !important;
+    color:white !important;
+}
+
+.dark-mode input::placeholder{
+    color:#94a3b8;
+}
+
+.dark-mode .table{
+    color:white !important;
+}
+
+.dark-mode .table th{
+    background:#2563eb !important;
+    color:white !important;
+    border-color:#475569 !important;
+}
+
+.dark-mode .table td{
+    background:#1e293b !important;
+    color:white !important;
+    border-color:#475569 !important;
+}
+
+.dark-mode .table tbody tr:hover td{
+    background:#334155 !important;
+}
+
+.dark-mode .back-btn{
+    background:#1e293b;
+    color:#60a5fa;
+    border:2px solid #60a5fa;
+}
+
+.dark-mode .back-btn:hover{
+    background:#2563eb;
+    color:white;
+}
+
+.dark-mode .student-count,
+.dark-mode .text-muted{
+    color:#94a3b8 !important;
+}
+
+.dark-mode .user-role{
+    color:white !important;
+}
+
+/* DARK MODE MODALS */
+
+.dark-mode .modal-content{
+    background:#1e293b !important;
+    color:white !important;
+    border:1px solid #334155;
+}
+
+.dark-mode .modal-header{
+    border-color:#334155 !important;
+}
+
+.dark-mode .modal-footer{
+    border-color:#334155 !important;
+}
+
+.dark-mode .modal-title{
+    color:#ef4444 !important;
+}
+
+.dark-mode .modal-body h4,
+.dark-mode .modal-body h5{
+    color:white !important;
+}
+
+.dark-mode .modal-body p{
+    color:#94a3b8 !important;
+}
+
+.dark-mode .text-muted{
+    color:#94a3b8 !important;
+}
+
+.dark-mode .btn-close{
+    filter:invert(1) brightness(2);
+}
+
+.dark-mode .btn-light{
+    background:#334155 !important;
+    border-color:#475569 !important;
+    color:white !important;
+}
+
+.dark-mode .btn-light:hover{
+    background:#475569 !important;
+    color:white !important;
+}
+
+.dark-mode .alert-danger{
+    background:#451a1a !important;
+    border-color:#7f1d1d !important;
+    color:#fecaca !important;
+}
+
+/* DARK MODE - ADD STUDENT MODAL */
+
+.dark-mode #addStudentModal .modal-content{
+    background:#1e293b !important;
+    border:1px solid #334155;
+}
+
+.dark-mode #addStudentModal .modal-body{
+    background:#1e293b !important;
+}
+
+.dark-mode #addStudentModal .modal-footer{
+    background:#1e293b !important;
+}
+
+.dark-mode #addStudentModal .form-label{
+    color:white !important;
+}
+
+.dark-mode #addStudentModal .form-control{
+    background:#334155 !important;
+    border:1px solid #475569 !important;
+    color:white !important;
+}
+
+.dark-mode #addStudentModal .form-control:focus{
+    background:#334155 !important;
+    border-color:#60a5fa !important;
+    color:white !important;
+    box-shadow:0 0 0 4px rgba(96,165,250,.15);
+}
+
+.dark-mode #addStudentModal .form-control::placeholder{
+    color:#94a3b8 !important;
+}
+
+.dark-mode #addStudentModal .btn-secondary{
+    background:#475569 !important;
+    border-color:#475569 !important;
+    color:white !important;
+}
+
+.dark-mode #addStudentModal .btn-secondary:hover{
+    background:#64748b !important;
+}
+
+.dark-mode #addStudentModal .modal-title{
+    color:white !important;
+}
+
+.dark-mode #addStudentModal .btn-close{
+    filter:invert(1);
+}
+
+/* DARK MODE SUCCESS ALERT */
+
+.dark-mode .alert-success{
+    background:#1e293b !important;
+    border:1px solid #22c55e !important;
+    color:#dcfce7 !important;
+}
+
+.dark-mode .alert-success i{
+    color:#22c55e !important;
+}
+
+.dark-mode .alert-success .btn-close{
+    filter:invert(1);
+}
+
+.sidebar{
+    z-index:9999;
+}
+
+.sidebar-user{
+    position:relative;
+    z-index:10000;
+}
+
+.dropdown-menu{
+    z-index:11000 !important;
+}
+
+.sidebar-user .dropdown-menu{
+    width:220px;
+    border:none;
+    border-radius:22px;
+    padding:12px;
+
+    background:#1e293b;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+    position:absolute !important;
+
+    left:0 !important;
+    bottom:60px !important;
+    top:auto !important;
+
+    transform:none !important;
+}
+
+.sidebar-user .dropdown-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px;
+    margin-bottom:6px;
+
+    border-radius:16px;
+
+    color:white !important;
+    font-weight:600;
+
+    transition:.2s;
+}
+
+.sidebar-user .dropdown-item:hover,
+.sidebar-user .dropdown-item:focus{
+    background:#334155 !important;
+    color:white !important;
+}
+
+.sidebar-user .dropdown-item:hover{
+    background:#334155;
+    color:white;
+}
+
+.sidebar-user .dropdown-divider{
+    border-color:#475569;
+}
+
+.dropdown-header-custom{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:white;
+    padding:10px;
+}
+
+.header-avatar{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#f1f5f9;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#2563eb;
+}
+
+.profile-icon,
+.dark-icon,
+.logout-icon{
+    width:36px;
+    height:36px;
+
+    border-radius:10px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.profile-icon{
+    background:#eef4ff;
+    color:#2563eb;
+}
+
+.dark-icon{
+    background:#fff7ed;
+    color:#f59e0b;
+}
+
+.logout-icon{
+    background:#fef2f2;
+    color:#ef4444;
+}
+
+body.dark-mode .sidebar-user .user-role{
+    color:#ffffff !important;
+    opacity:1 !important;
+}
+
+body.dark-mode .sidebar-user .user-info .user-role{
+    color:#ffffff !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <div class="logo-box">
+
+                <img
+                src="{{ url_for('static', filename='logo.png') }}"
+                class="sidebar-logo">
+
+            </div>
+
+            <div class="logo-text">
+                Student Management<br>
+                System
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="/" class="nav-link">
+                <i class="bi bi-house"></i>
+                Dashboard
+            </a>
+
+            <a href="/add" class="nav-link">
+                <i class="bi bi-person-plus"></i>
+                Add Student
+            </a>
+
+            <a href="/view" class="nav-link">
+                <i class="bi bi-people"></i>
+                View Students
+            </a>
+
+        </nav>
+
+        <div class="sidebar-user dropdown">
+
+            <div
+                class="d-flex align-items-center w-100"
+                data-bs-toggle="dropdown"
+                style="cursor:pointer;">
+        
+                <div class="user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+        
+                <div class="user-info">
+                    <span class="user-name">
+                        {{ session['user'] }}
+                    </span>
+        
+                    <span class="user-role">
+                        Administrator
+                    </span>
+                </div>
+        
+                <i class="bi bi-chevron-down"></i>
+        
+            </div>
+        
+            <ul class="dropdown-menu">
+        
+                <li class="dropdown-header-custom">
+        
+                    <div class="header-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+        
+                    <div>
+                        <div class="fw-bold">
+                            {{ session['user'] }}
+                        </div>
+        
+                        <small>
+                            Administrator
+                        </small>
+                    </div>
+        
+                </li>
+        
+                <li><hr class="dropdown-divider"></li>
+        
+                <li>
+                    <a class="dropdown-item" href="/profile">
+                        <i class="bi bi-person profile-icon"></i>
+                        My Profile
+                    </a>
+                </li>
+        
+                <li>
+                    <a class="dropdown-item" href="#" onclick="toggleDarkMode()">
+                        <i class="bi bi-moon-stars dark-icon"></i>
+                        Dark Mode
+                    </a>
+                </li>
+        
+                <li><hr class="dropdown-divider"></li>
+        
+                <li>
+                    <a class="dropdown-item text-danger" href="/logout">
+                        <i class="bi bi-box-arrow-right logout-icon"></i>
+                        Logout
+                    </a>
+                </li>
+        
+            </ul>
+        
+        </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+
+    <main class="content">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+    
+            <div class="custom-alert">
+                <div class="alert-icon">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                </div>
+    
+                <div class="alert-content">
+                    <strong>Cannot Add Student</strong>
+                    <span>{{ message }}</span>
+                </div>
+    
+                <button
+                    class="alert-close"
+                    onclick="this.parentElement.remove()">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+    
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+        <div class="topbar">
+
+            <h1>Edit Section</h1>
+
+            <a href="/" class="back-btn">
+                ← Back
+            </a>
+
+        </div>
+
+        <!-- SECTION NAME -->
+
+        <div class="settings-grid">
+
+            <!-- SECTION NAME -->
+        
+            <div class="edit-card">
+        
+                <h3>Edit Section Name</h3>
+        
+                <form action="/rename-section" method="POST">
+        
+                    <input
+                    type="hidden"
+                    name="section"
+                    value="{{ section_name }}">
+        
+                    <label class="form-label">
+                        Section Name
+                    </label>
+        
+                    <input
+                        type="text"
+                        name="new_name"
+                        value="{{ section_name }}"
+                        class="form-control mb-3">
+        
+                    <button class="btn btn-primary">
+                        Save Section Name
+                    </button>
+        
+                </form>
+        
+            </div>
+        
+            <!-- COLOR -->
+        
+            <div class="edit-card">
+        
+                <h3>Change Section Color</h3>
+        
+                <form action="/change-color" method="POST">
+        
+                    <input
+                        type="hidden"
+                        name="section"
+                        value="{{ section_name }}">
+        
+                        <div class="color-options">
+
+                            <label>
+                                <input type="radio" name="color" value="#2563eb"
+                                {% if current_color == '#2563eb' %}checked{% endif %}>
+                                <span class="color-circle blue"></span>
+                            </label>
+                        
+                            <label>
+                                <input type="radio" name="color" value="#16a34a"
+                                {% if current_color == '#16a34a' %}checked{% endif %}>
+                                <span class="color-circle green"></span>
+                            </label>
+                        
+                            <label>
+                                <input type="radio" name="color" value="#9333ea"
+                                {% if current_color == '#9333ea' %}checked{% endif %}>
+                                <span class="color-circle purple"></span>
+                            </label>
+                        
+                            <label>
+                                <input type="radio" name="color" value="#dc2626"
+                                {% if current_color == '#dc2626' %}checked{% endif %}>
+                                <span class="color-circle red"></span>
+                            </label>
+                        
+                            <label>
+                                <input type="radio" name="color" value="#ea580c"
+                                {% if current_color == '#ea580c' %}checked{% endif %}>
+                                <span class="color-circle orange"></span>
+                            </label>
+                        
+                            <label>
+                                <input type="radio" name="color" value="#0891b2"
+                                {% if current_color == '#0891b2' %}checked{% endif %}>
+                                <span class="color-circle cyan"></span>
+                            </label>
+                        
+                        </div>
+                        
+                        <button class="btn btn-success mt-3">
+                            Save Color
+                        </button>
+    
+        
+                </form>
+        
+            </div>
+        
+        </div>
+
+        <!-- STUDENTS -->
+
+        <div class="students-table">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+        
+                <h3>
+                    Students in {{ section_name }}
+                </h3>
+        
+                <button
+                class="btn btn-success"
+                data-bs-toggle="modal"
+                data-bs-target="#addStudentModal">
+            
+                <i class="bi bi-plus"></i>
+                Add Student
+            
+            </button>
+        
+            </div>
+        
+            <div class="table-responsive">
+        
+                <table class="table table-bordered table-hover">
+        
+                    <thead>
+                        <tr>
+                            <th>Student No</th>
+                            <th>Name</th>
+                            <th>Filipino</th>
+                            <th>English</th>
+                            <th>Math</th>
+                            <th>Science</th>
+                            <th>AP</th>
+                            <th>MAPEH</th>
+                            <th>TLE</th>
+                            <th>ESP</th>
+                            <th>Average</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody>
+        
+                        {% for student in students %}
+        
+        
+                            <tr id="row-{{ student[0] }}">
+
+                                <td>
+                                    <span class="view">{{ student[11] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="student_no"
+                                           value="{{ student[11] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[1] }}</span>
+                                    <input
+                                        class="edit form-control form-control-sm d-none"
+                                        name="name"
+                                        value="{{ student[1] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[6] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="filipino"
+                                           value="{{ student[6] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[4] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="english"
+                                           value="{{ student[4] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[2] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="math"
+                                           value="{{ student[2] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[3] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="science"
+                                           value="{{ student[3] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[7] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="ap"
+                                           value="{{ student[7] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[8] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="mapeh"
+                                           value="{{ student[8] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[9] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="tle"
+                                           value="{{ student[9] }}">
+                                </td>
+                            
+                                <td>
+                                    <span class="view">{{ student[10] }}</span>
+                                    <input class="edit form-control form-control-sm d-none"
+                                           name="esp"
+                                           value="{{ student[10] }}">
+                                </td>
+                            
+                                <td>
+                                    {{
+                                    "%.2f"|format(
+                                        (
+                                            student[6] +
+                                            student[4] +
+                                            student[2] +
+                                            student[3] +
+                                            student[7] +
+                                            student[8] +
+                                            student[9] +
+                                            student[10]
+                                        ) / 8
+                                    )
+                                    }}
+                                </td>
+                            
+                                <td>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-link p-0"
+                                        onclick="editRow({{ student[0] }})">
+                                
+                                        <i class="bi bi-pencil-square text-success"></i>
+                                
+                                    </button>
+                                
+                                    <button
+                                        type="button"
+                                        class="btn btn-link p-0"
+                                        onclick="saveRow({{ student[0] }})">
+                                
+                                        <i class="bi bi-check-circle-fill text-primary"></i>
+                                
+                                    </button>
+                                
+                                    <a href="#"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteModal{{ student[0] }}">
+                                     <i class="bi bi-trash text-danger"></i>
+                                 </a>
+                                
+                                </td>
+                            
+                            </tr>
+        
+                            <div class="modal fade"
+     id="deleteModal{{ student[0] }}"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow-lg">
+
+            <div class="modal-header border-0">
+
+                <h5 class="modal-title fw-bold text-danger">
+                    <i class="bi bi-trash3-fill"></i>
+                    Delete Student
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <div class="mb-3">
+
+                    <i class="bi bi-exclamation-triangle-fill
+                              text-warning"
+                       style="font-size:60px;">
+                    </i>
+
+                </div>
+
+                <h5>
+                    Are you sure?
+                </h5>
+
+                <p class="text-muted">
+
+                    You are about to delete
+
+                    <strong>
+                        {{ student[1] }}
+                    </strong>
+
+                    permanently.
+
+                </p>
+
+            </div>
+
+            <div class="modal-footer border-0">
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <a href="/delete/{{ student[0] }}"
+                   class="btn btn-danger">
+
+                    <i class="bi bi-trash"></i>
+                    Delete Student
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+                        {% endfor %}
+        
+                    </tbody>
+        
+                </table>
+        
+            </div>
+        
+        </div>
+
+        <!-- DELETE SECTION -->
+
+        <div class="delete-section">
+
+            <button
+                class="btn btn-danger px-4 py-2"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteSectionModal">
+        
+                <i class="bi bi-trash3-fill"></i>
+                Delete Section
+        
+            </button>
+        
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    function saveRow(id){
+    
+        const row =
+            document.getElementById("row-" + id);
+    
+        const inputs =
+            row.querySelectorAll("input");
+    
+        const formData =
+            new FormData();
+    
+        formData.append("student_number", inputs[0].value);
+        formData.append("name", inputs[1].value);
+        formData.append("filipino", inputs[2].value);
+        formData.append("english", inputs[3].value);
+        formData.append("math", inputs[4].value);
+        formData.append("science", inputs[5].value);
+        formData.append("ap", inputs[6].value);
+        formData.append("mapeh", inputs[7].value);
+        formData.append("tle", inputs[8].value);
+        formData.append("esp", inputs[9].value);
+    
+        fetch("/update-inline/" + id,{
+            method:"POST",
+            body:formData
+        })
+        .then(response => response.text())
+        .then(data => {
+
+        const toast = document.getElementById("successToast");
+
+        const bsToast = new bootstrap.Toast(toast);
+
+        bsToast.show();
+
+        setTimeout(() => {
+        location.reload();
+        }, 1200);
+
+        });
+        }
+       </script>
+
+<script>
+    function editRow(id){
+    
+        const row =
+            document.getElementById("row-" + id);
+    
+        row.querySelectorAll(".view")
+           .forEach(el => el.classList.add("d-none"));
+    
+        row.querySelectorAll(".edit")
+           .forEach(el => el.classList.remove("d-none"));
+    }
+    </script>
+<div class="toast-container position-fixed top-0 end-0 p-3">
+
+    <div
+        id="successToast"
+        class="toast align-items-center text-bg-success border-0"
+        role="alert">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill"></i>
+                Student updated successfully!
+            </div>
+
+            <button
+                type="button"
+                class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- DELETE SECTION MODAL -->
+
+<div class="modal fade"
+     id="deleteSectionModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow-lg">
+
+            <div class="modal-header border-0">
+
+                <h5 class="modal-title fw-bold text-danger">
+
+                    <i class="bi bi-trash3-fill"></i>
+                    Delete Section
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <div class="mb-3">
+
+                    <i class="bi bi-exclamation-triangle-fill
+                              text-warning"
+                       style="font-size:70px;">
+                    </i>
+
+                </div>
+
+                <h4 class="fw-bold">
+                    Are you sure?
+                </h4>
+
+                <p class="text-muted">
+
+                    You are about to permanently delete
+
+                    <strong>
+                        {{ section_name }}
+                    </strong>
+
+                    and all students inside this section.
+
+                </p>
+
+                <div class="alert alert-danger">
+
+                    <i class="bi bi-exclamation-octagon-fill"></i>
+                    This action cannot be undone.
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-0">
+
+                <button
+                    type="button"
+                    class="btn btn-light px-4"
+                    data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <a href="/delete-section/{{ section_name }}"
+                   class="btn btn-danger px-4">
+
+                    <i class="bi bi-trash"></i>
+                    Delete Section
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADD STUDENT MODAL -->
+
+<div class="modal fade"
+     id="addStudentModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form action="/add-student-section"
+                  method="POST">
+
+                <input
+                    type="hidden"
+                    name="section"
+                    value="{{ section_name }}">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="bi bi-person-plus-fill"></i>
+                        Add New Student
+                    </h5>
+                    
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                <i class="bi bi-person-vcard"></i>
+                                Student Number
+                            </label>
+
+                            <input
+                                type="text"
+                                name="student_number"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                <i class="bi bi-person"></i>
+                                Student Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Filipino</label>
+                            <input type="number" name="filipino" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">English</label>
+                            <input type="number" name="english" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Math</label>
+                            <input type="number" name="math" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Science</label>
+                            <input type="number" name="science" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">AP</label>
+                            <input type="number" name="ap" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">MAPEH</label>
+                            <input type="number" name="mapeh" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">TLE</label>
+                            <input type="number" name="tle" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">ESP</label>
+                            <input type="number" name="esp" class="form-control" required>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
+                        <i class="bi bi-floppy"></i>
+                        Save Student
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    window.onload = function(){
+    
+        if(localStorage.getItem("darkMode") === "true"){
+            document.body.classList.add("dark-mode");
+        }
+    
+    }
+    </script>
+
+<script>
+    function toggleDarkMode(){
+    
+        document.body.classList.toggle("dark-mode");
+    
+        localStorage.setItem(
+            "darkMode",
+            document.body.classList.contains("dark-mode")
+        );
+    }
+    </script>
+    
+</body>
+</html>
